@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Porto Seguro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            transition: background 1.5s ease;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1b1b1b 0%, #000 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: moveStars linear infinite;
+        }
+
+        @keyframes moveStars {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100vh); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            width: 90%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transition: all 0.8s ease;
+        }
+
+        h1 { font-size: 1.6rem; margin-bottom: 25px; color: #eee; letter-spacing: 1px; }
+
+        .bug-list { text-align: left; margin-bottom: 30px; }
+
+        .bug-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 14px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid #333;
+            transition: 0.6s all ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bug-item i { font-style: normal; font-size: 1.2rem; }
+        .bug-item span { font-size: 0.9rem; line-height: 1.4; transition: opacity 0.3s; }
+
+        .magic-btn {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+            transition: 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .magic-btn:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(255, 71, 87, 0.5); }
+
+        /* Estilo quando ELA interage */
+        body.active { background: radial-gradient(circle at center, #2d0a0e 0%, #050505 100%); }
+        
+        .active .glass-card {
+            border-color: rgba(255, 71, 87, 0.5);
+            box-shadow: 0 0 50px rgba(255, 71, 87, 0.15);
+        }
+
+        .active .bug-item {
+            border-left-color: #ff4757;
+            background: rgba(255, 71, 87, 0.12);
+            transform: translateX(5px);
+        }
+
+        .active h1 { color: #ff4757; text-shadow: 0 0 15px rgba(255, 71, 87, 0.4); }
+
+        #heart-container {
+            display: none;
+            font-size: 4rem;
+            margin-top: 25px;
+            animation: heartBeat 1.2s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px #ff4757); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 25px #ff4757); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 5px #ff4757); }
+        }
+
+        .special-msg {
+            margin-top: 20px;
+            font-style: italic;
+            color: #ff9f9f;
+            display: none;
+            font-size: 1rem;
+            animation: fadeIn 2s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="particles"></div>
+
+    <div class="glass-card">
+        <h1 id="title">Sistema: Meus "Bugs"</h1>
+        
+        <div class="bug-list">
+            <div class="bug-item" data-fixed="Minha ansiedade vira paz quando estou com você.">
+                <i>⚠️</i> <span>Ansiedade e mente barulhenta</span>
+            </div>
+            <div class="bug-item" data-fixed="Com você, eu aprendi que não preciso guardar nada.">
+                <i>🔒</i> <span>Guardar tudo e sofrer sozinho</span>
+            </div>
+            <div class="bug-item" data-fixed="Você me provou que sou o melhor pra você.">
+                <i>💔</i> <span>Medo de ser um parceiro ruim</span>
+            </div>
+            <div class="bug-item" data-fixed="Meu único dever hoje é te fazer sorrir.">
+                <i>⚓</i> <span>Pressão de 'cumprir um dever' na terra</span>
+            </div>
+            <div class="bug-item" data-fixed="Você me faz sentir seguro sendo eu mesmo.">
+                <i>🎭</i> <span>Medo constante de parecer um babaca</span>
+            </div>
+        </div>
+
+        <button class="magic-btn" onclick="optimizeSystem()">O que você faz em mim?</button>
+
+        <div id="heart-container">❤️</div>
+        <div class="special-msg" id="finalMsg">"Obrigado por trazer o meu eu pequeno de volta. Com você, eu posso ser criança de novo."</div>
+    </div>
+
+    <script>
+        // Criar estrelas no fundo
+        const particles = document.getElementById('particles');
+        for (let i = 0; i < 60; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 2 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            particles.appendChild(star);
+        }
+
+        function optimizeSystem() {
+            document.body.classList.add('active');
+            const items = document.querySelectorAll('.bug-item');
+            const btn = document.querySelector('.magic-btn');
+            const title = document.getElementById('title');
+            const heart = document.getElementById('heart-container');
+            const finalMsg = document.getElementById('finalMsg');
+
+            title.innerText = "Você é a minha Cura";
+            btn.style.display = 'none';
+            
+            items.forEach((item, index) => {
+                setTimeout(() => {
+                    const span = item.querySelector('span');
+                    const icon = item.querySelector('i');
+                    const newText = item.getAttribute('data-fixed');
+                    
+                    span.style.opacity = '0';
+                    setTimeout(() => {
+                        span.innerText = newText;
+                        span.style.opacity = '1';
+                        icon.innerText = '✨';
+                    }, 300);
+                }, index * 500);
+            });
+
+            // Mostra o coração e a mensagem especial por último
+            setTimeout(() => {
+                heart.style.display = 'block';
+                finalMsg.style.display = 'block';
+            }, items.length * 550);
+        }
+    </script>
+</body>
+</html>
